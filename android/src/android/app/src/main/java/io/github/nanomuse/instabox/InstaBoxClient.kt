@@ -205,7 +205,7 @@ object InstaBoxClient {
                     return current
                 }
             } catch (e: InstaBoxException) {
-                if (e.statusCode != 404 || System.currentTimeMillis() >= deadline) throw e
+                if (e.status != 404 || System.currentTimeMillis() >= deadline) throw e
             }
             if (System.currentTimeMillis() >= deadline) {
                 return last ?: getMachine(context, machineId)
