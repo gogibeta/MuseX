@@ -80,15 +80,13 @@ class ResilientProviderWrapper(
         val seenIds = mutableSetOf(primaryInstance.id)
 
         // Add other enabled providers that have at least one usable key
-        for (group in cfg.modelGroups) {
-            for (entry in group.models) {
-                val inst = cfg.instances.firstOrNull { it.id == entry.providerInstanceId } ?: continue
-                if (!inst.isEnabled || inst.id in seenIds || !inst.providerType.isUsable) continue
-                val key = repo.usableApiKey(inst).orEmpty()
-                if (key.isNotEmpty() || ApiKeyPool.getKeys(context, inst.id).isNotEmpty()) {
-                    seenIds.add(inst.id)
-                    list.add(inst to entry.model)
-                }
+        for (entry in cfg.modelEntries) {
+            val inst = cfg.instances.firstOrNull { it.id == entry.providerInstanceId } ?: continue
+            if (!inst.isEnabled || inst.id in seenIds || !inst.providerType.isUsable) continue
+            val key = repo.usableApiKey(inst).orEmpty()
+            if (key.isNotEmpty() || ApiKeyPool.getKeys(context, inst.id).isNotEmpty()) {
+                seenIds.add(inst.id)
+                list.add(inst to entry.model)
             }
         }
         for (inst in cfg.instances) {
@@ -132,7 +130,7 @@ class ResilientProviderWrapper(
                     throw e
                 } catch (e: Throwable) {
                     lastError = e
-                    AppLogger.warning(TAG, "OAuth provider ${inst.name} failed: ${e.message}")
+                    AppLogger.warning(TAG, "OAuth provider ${inst.label} failed: ${e.message}")
                     continue
                 }
             }
@@ -153,7 +151,7 @@ class ResilientProviderWrapper(
                 } catch (e: Throwable) {
                     lastError = e
                     ApiKeyPool.markKeyError(inst.id, key, isAuthError(e), isRateLimitError(e))
-                    AppLogger.warning(TAG, "Key ${ApiKeyPool.maskKey(key)} on ${inst.name} failed (${e.message}); trying next key/provider")
+                    AppLogger.warning(TAG, "Key ${ApiKeyPool.maskKey(key)} on ${inst.label} failed (${e.message}); trying next key/provider")
                 } finally {
                     ApiKeyPool.releaseKey(inst.id, key)
                 }
@@ -193,7 +191,7 @@ class ResilientProviderWrapper(
                 } catch (e: Throwable) {
                     if (emittedAny) throw e
                     lastError = e
-                    AppLogger.warning(TAG, "OAuth stream ${inst.name} failed before first chunk: ${e.message}")
+                    AppLogger.warning(TAG, "OAuth stream ${inst.label} failed before first chunk: ${e.message}")
                     continue
                 }
             }
@@ -222,7 +220,7 @@ class ResilientProviderWrapper(
                         throw e
                     }
                     lastError = e
-                    AppLogger.warning(TAG, "Stream key ${ApiKeyPool.maskKey(key)} on ${inst.name} failed (${e.message}); failing over")
+                    AppLogger.warning(TAG, "Stream key ${ApiKeyPool.maskKey(key)} on ${inst.label} failed (${e.message}); failing over")
                 } finally {
                     ApiKeyPool.releaseKey(inst.id, key)
                 }
