@@ -171,7 +171,7 @@ object InstaBoxClient {
     ): Machine {
         val body = JSONObject()
             .put("name", name)
-            .put("template", template)
+            .put("templateId", template)
         val res = requestJson(context, "POST", "/v1/machines", body = body, idempotent = true)
         val machineObj = res.optJSONObject("machine") ?: res
         val id = machineObj.optString("id").ifBlank { res.optString("machineId") }
