@@ -56,15 +56,20 @@ class InstaBoxClient:
 
     def wait_until_ready(self, machine_id: str, timeout_s: float = 90.0) -> dict[str, Any]:
         deadline = time.monotonic() + timeout_s
+        last: dict[str, Any] | None = None
         with httpx.Client(timeout=30.0) as client:
             while True:
                 r = client.get(f"{self.base_url}/v1/machines/{machine_id}", headers=self._headers())
+                if r.status_code == 404 and time.monotonic() < deadline:
+                    time.sleep(2.0)
+                    continue
                 r.raise_for_status()
                 m = r.json()
+                last = m
                 if m.get("state") == "running" and (m.get("runtime") or {}).get("ready"):
                     return m
                 if time.monotonic() >= deadline:
-                    return m
+                    return last
                 time.sleep(2.0)
 
     def ensure_ready(self, target: str | None = None) -> dict[str, Any]:

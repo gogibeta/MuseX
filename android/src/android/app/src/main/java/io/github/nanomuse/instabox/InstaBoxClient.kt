@@ -196,12 +196,22 @@ object InstaBoxClient {
     @Throws(IOException::class)
     fun waitUntilReady(context: Context, machineId: String, maxWaitMs: Long = 90_000L): Machine {
         val deadline = System.currentTimeMillis() + maxWaitMs
-        var last = getMachine(context, machineId)
-        while (!(last.state.equals("running", ignoreCase = true) && last.ready) && System.currentTimeMillis() < deadline) {
+        var last: Machine? = null
+        while (true) {
+            try {
+                val current = getMachine(context, machineId)
+                last = current
+                if (current.state.equals("running", ignoreCase = true) && current.ready) {
+                    return current
+                }
+            } catch (e: InstaBoxException) {
+                if (e.statusCode != 404 || System.currentTimeMillis() >= deadline) throw e
+            }
+            if (System.currentTimeMillis() >= deadline) {
+                return last ?: getMachine(context, machineId)
+            }
             Thread.sleep(2_000L)
-            last = getMachine(context, machineId)
         }
-        return last
     }
 
     /**
