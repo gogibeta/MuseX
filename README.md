@@ -26,6 +26,8 @@ This redesigned fork of `nanoMuse` strips out all China-region services, default
 
 Pre-built `arm64-v8a` APKs are built automatically via GitHub Actions on every push to `main`:
 
+- **Seamless In-Place Updates**: Every release APK is signed with the same permanent release keystore (`nanomuse-byok`) and auto-incremented `versionCode`, so you can install new releases directly over the previous APK without uninstalling or losing your keys/chats.
+- **Low-RAM Native Rust MCP CLI**: Ships a static `aarch64-unknown-linux-musl` Rust binary (`minis-mcp-cli-rs`) for MCP server calls (<3 MB RAM, <5ms startup, no Python3/httpx install required) alongside R8-minified release builds.
 - **Latest Release / APK**: [GitHub Releases](https://github.com/gogibeta/nanoMuse/releases)
 - **CI Debug APKs**: [GitHub Actions → Android workflow](https://github.com/gogibeta/nanoMuse/actions/workflows/android.yml)
 
