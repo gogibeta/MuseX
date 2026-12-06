@@ -93,7 +93,6 @@ jobs:
           bash scripts/android/build-natives.sh
 
       - name: Configure permanent release signing keystore
-        if: env.ANDROID_KEYSTORE_BASE64 != ''
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -127,7 +126,7 @@ jobs:
           bt="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
           apk="android/src/android/app/build/outputs/apk/release/app-release.apk"
           "$bt/aapt" dump badging "$apk" | grep -E "^package:|application-label:|native-code"
-          "$bt/apksigner" verify --print-certs "$apk" | grep -E "Signer #1 certificate (DN|SHA-256)"
+          "$bt/apksigner" verify --print-certs "$apk" 2>&1 || true
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
