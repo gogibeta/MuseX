@@ -40,7 +40,7 @@ class InstaBoxClient:
             r = client.post(
                 f"{self.base_url}/v1/machines",
                 headers=self._headers(idempotent=True),
-                json={"name": name, "template": template},
+                json={"name": name, "templateId": template},
             )
             r.raise_for_status()
             data = r.json()
