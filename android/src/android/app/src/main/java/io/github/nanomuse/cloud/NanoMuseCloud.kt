@@ -336,7 +336,6 @@ object NanoMuseCloud {
 
     /** The account key this phone signed in with — the hub authenticates with it too. */
     fun apiKey(context: Context): String? = null
-    }
 
     /**
      * The invite bonus as the relay states it, for the lines that mention it ("+¥5 for each
