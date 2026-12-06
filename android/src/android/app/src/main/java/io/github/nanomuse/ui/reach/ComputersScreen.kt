@@ -150,6 +150,33 @@ fun ComputersScreen(onBack: () -> Unit, onOpenAccount: () -> Unit = {}) {
                         Text("Create Sandbox")
                     }
                 }
+                OutlinedButton(
+                    enabled = !busy && apiKey.isNotBlank(),
+                    onClick = {
+                        InstaBoxClient.setApiKey(context, apiKey)
+                        busy = true
+                        statusText = "Auto-provisioning/running uname -a on InstaBox…"
+                        scope.launch {
+                            val res = withContext(Dispatchers.IO) {
+                                runCatching {
+                                    val execRes = InstaBoxClient.exec(context, "uname -a")
+                                    val list = InstaBoxClient.listMachines(context)
+                                    execRes to list
+                                }
+                            }
+                            busy = false
+                            res.onSuccess { (execRes, list) ->
+                                machines = list
+                                preferredId = execRes.machineId
+                                statusText = "OK [${execRes.machineName}]: ${execRes.stdout.trim()}"
+                            }.onFailure { err ->
+                                statusText = "Exec failed: ${err.message}"
+                            }
+                        }
+                    },
+                ) {
+                    Text("Test Auto-Provision & Exec")
+                }
                 statusText?.let { msg ->
                     Text(
                         text = msg,

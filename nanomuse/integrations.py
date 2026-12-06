@@ -45,8 +45,14 @@ def decide_systemone(
         headers["Authorization"] = f"Bearer {api_key.strip()}"
     payload = {
         "model": chosen_model,
-        "prompt": prompt,
-        "questions": {"decision": {"type": "choice", "choices": choices}},
+        "state": {"prompt": prompt},
+        "questions": {
+            "decision": {
+                "type": "choice",
+                "instructions": prompt,
+                "criteria": {c: c for c in choices},
+            }
+        },
     }
     with httpx.Client(timeout=30.0) as client:
         r = client.post(url, headers=headers, json=payload)
