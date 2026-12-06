@@ -2,6 +2,8 @@ package io.github.nanomuse.ui.settings
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,6 +16,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -40,10 +43,11 @@ import kotlinx.coroutines.withContext
 /**
  * Unified BYOK Integrations & Failover screen:
  * 1. Automatic Cross-Provider Failover toggle
- * 2. JEV / DREX Decision Engine (selectable provider + customizable Base URL with defaults + API key + live models)
- * 3. Web Search & Fetch (Free Monid + Keyless DuckDuckGo combination)
+ * 2. JEV / DREX Decision Engine (selectable provider + customizable Base URL with defaults + API key + live models + live test)
+ * 3. Web Search & Fetch (Free Monid + Keyless DuckDuckGo combination + live test)
  * 4. Apify API Token integration
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun IntegrationsScreen(onBack: () -> Unit) {
     val context = LocalContext.current
@@ -56,11 +60,13 @@ fun IntegrationsScreen(onBack: () -> Unit) {
     var decisionApiKey by remember(decisionProvider) { mutableStateOf(DecisionEngine.apiKey(context, decisionProvider)) }
     var decisionModel by remember(decisionProvider) { mutableStateOf(DecisionEngine.model(context, decisionProvider)) }
     var decisionStatus by remember { mutableStateOf<String?>(null) }
+    var decisionBusy by remember { mutableStateOf(false) }
 
     var monidKey by remember { mutableStateOf(WebToolsEngine.monidApiKey(context)) }
     var monidEnabled by remember { mutableStateOf(WebToolsEngine.isMonidEnabled(context) || monidKey.isEmpty()) }
     var apifyToken by remember { mutableStateOf(ApifyClient.apiToken(context)) }
     var webStatus by remember { mutableStateOf<String?>(null) }
+    var webBusy by remember { mutableStateOf(false) }
 
     SettingsScaffold(title = "Integrations & Failover", onBack = onBack) {
         // 1. Cross-provider automatic failover
@@ -96,7 +102,7 @@ fun IntegrationsScreen(onBack: () -> Unit) {
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     DecisionEngine.Provider.entries.forEach { p ->
                         FilterChip(
                             selected = decisionProvider == p,
@@ -117,6 +123,11 @@ fun IntegrationsScreen(onBack: () -> Unit) {
                         value = decisionBaseUrl,
                         onValueChange = { decisionBaseUrl = it },
                         label = { Text("Base URL (default: ${decisionProvider.defaultBaseUrl})") },
+                        trailingIcon = {
+                            TextButton(onClick = { decisionBaseUrl = decisionProvider.defaultBaseUrl }) {
+                                Text("Reset", fontSize = 11.sp)
+                            }
+                        },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
@@ -135,8 +146,9 @@ fun IntegrationsScreen(onBack: () -> Unit) {
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button(
+                            enabled = !decisionBusy,
                             onClick = {
                                 DecisionEngine.setBaseUrl(context, decisionProvider, decisionBaseUrl)
                                 DecisionEngine.setApiKey(context, decisionProvider, decisionApiKey)
@@ -147,26 +159,41 @@ fun IntegrationsScreen(onBack: () -> Unit) {
                             Text("Save")
                         }
                         OutlinedButton(
+                            enabled = !decisionBusy,
                             onClick = {
                                 DecisionEngine.setBaseUrl(context, decisionProvider, decisionBaseUrl)
                                 DecisionEngine.setApiKey(context, decisionProvider, decisionApiKey)
-                                decisionStatus = "Fetching models…"
+                                DecisionEngine.setModel(context, decisionProvider, decisionModel)
+                                decisionBusy = true
+                                decisionStatus = "Testing ${decisionProvider.label} & loading models…"
                                 scope.launch {
-                                    val (models, live) = withContext(Dispatchers.IO) {
-                                        DecisionEngine.fetchModels(context, decisionProvider)
+                                    val res = withContext(Dispatchers.IO) {
+                                        val (models, live) = DecisionEngine.fetchModels(context, decisionProvider)
+                                        val dec = runCatching {
+                                            DecisionEngine.decide(context, "Is 2+2 equal to 4?", listOf("yes", "no"))
+                                        }
+                                        Triple(models, live, dec)
                                     }
-                                    if (models.isNotEmpty() && decisionModel.isBlank()) {
-                                        decisionModel = models.first().id
-                                    }
-                                    decisionStatus = if (live) {
-                                        "Live: ${models.size} model(s) loaded (${models.take(3).joinToString { it.id }})"
+                                    decisionBusy = false
+                                    val (models, live, dec) = res
+                                    val modelNote = if (live) {
+                                        "${models.size} live model(s)"
                                     } else {
-                                        "Using defaults (${models.joinToString { it.id }})"
+                                        "defaults (${models.take(2).joinToString { it.id }})"
+                                    }
+                                    dec.onSuccess { json ->
+                                        val choice = json.optJSONObject("answers")
+                                            ?.optJSONObject("decision")
+                                            ?.optString("choice")
+                                            ?.ifBlank { "ok" } ?: "ok"
+                                        decisionStatus = "OK ($choice) · $modelNote"
+                                    }.onFailure { err ->
+                                        decisionStatus = "Models: $modelNote · Decision error: ${err.message}"
                                     }
                                 }
                             },
                         ) {
-                            Text("Test & Load Models")
+                            Text(if (decisionBusy) "Testing…" else "Test & Load Models")
                         }
                     }
                     decisionStatus?.let {
@@ -214,15 +241,41 @@ fun IntegrationsScreen(onBack: () -> Unit) {
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                Button(
-                    onClick = {
-                        WebToolsEngine.setMonidApiKey(context, monidKey)
-                        WebToolsEngine.setMonidEnabled(context, monidEnabled)
-                        ApifyClient.setApiToken(context, apifyToken)
-                        webStatus = "Saved Web Search & Apify keys."
-                    },
-                ) {
-                    Text("Save Web & Apify Settings")
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(
+                        enabled = !webBusy,
+                        onClick = {
+                            WebToolsEngine.setMonidApiKey(context, monidKey)
+                            WebToolsEngine.setMonidEnabled(context, monidEnabled)
+                            ApifyClient.setApiToken(context, apifyToken)
+                            webStatus = "Saved Web Search & Apify keys."
+                        },
+                    ) {
+                        Text("Save Web & Apify")
+                    }
+                    OutlinedButton(
+                        enabled = !webBusy,
+                        onClick = {
+                            WebToolsEngine.setMonidApiKey(context, monidKey)
+                            WebToolsEngine.setMonidEnabled(context, monidEnabled)
+                            webBusy = true
+                            webStatus = "Running combined Monid + DuckDuckGo test…"
+                            scope.launch {
+                                val res = withContext(Dispatchers.IO) {
+                                    runCatching { WebToolsEngine.search(context, "kotlin compose", 4) }
+                                }
+                                webBusy = false
+                                res.onSuccess { hits ->
+                                    val sources = hits.map { it.source }.distinct().joinToString(" + ")
+                                    webStatus = "OK: ${hits.size} result(s) via [$sources]"
+                                }.onFailure { err ->
+                                    webStatus = "Search error: ${err.message}"
+                                }
+                            }
+                        },
+                    ) {
+                        Text(if (webBusy) "Testing…" else "Test Search")
+                    }
                 }
                 webStatus?.let {
                     Text(it, fontSize = 12.sp, color = MaterialTheme.colorScheme.primary)

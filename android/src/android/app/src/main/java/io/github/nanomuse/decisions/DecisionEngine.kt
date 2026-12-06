@@ -202,15 +202,18 @@ object DecisionEngine {
         val key = apiKey(context, provider)
         val modelId = model(context, provider)
 
+        val criteria = JSONObject()
+        choices.forEach { c -> criteria.put(c, c) }
         val qObj = JSONObject().put(
             questionKey,
             JSONObject()
                 .put("type", "choice")
-                .put("choices", JSONArray(choices)),
+                .put("instructions", prompt)
+                .put("criteria", criteria),
         )
         val body = JSONObject()
             .put("model", modelId)
-            .put("prompt", prompt)
+            .put("state", JSONObject().put("prompt", prompt))
             .put("questions", qObj)
 
         val reqBuilder = Request.Builder()
