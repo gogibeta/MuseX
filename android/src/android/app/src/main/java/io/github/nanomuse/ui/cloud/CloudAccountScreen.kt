@@ -107,12 +107,12 @@ fun CloudAccountScreen(
     onSignIn: () -> Unit,
     onOpenProvider: (instanceId: String) -> Unit,
     onOpenModelGroups: () -> Unit,
-    onOpenDataControls: () -> Unit = {
-    io.github.nanomuse.ui.settings.IntegrationsScreen(onBack = onBack); return
-},
+    onOpenDataControls: () -> Unit = {},
     /** Devices → "Ask this device": back to the chat with "@<name> " typed (contract C7, rule 8). */
     onAskDevice: ((name: String) -> Unit)? = null,
 ) {
+    io.github.nanomuse.ui.settings.IntegrationsScreen(onBack = onBack)
+    return
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var account by remember { mutableStateOf(NanoMuseCloud.account(context)) }
