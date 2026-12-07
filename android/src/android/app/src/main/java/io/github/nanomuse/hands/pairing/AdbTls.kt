@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Copyright 2026 wangzan101 (Mika). Adapted for nanoMuse local wireless pairing.
+// Copyright 2026 wangzan101 (Mika). Adapted for MuseX local wireless pairing.
 package io.github.nanomuse.hands.pairing
 
 import java.net.InetSocketAddress

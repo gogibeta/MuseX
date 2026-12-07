@@ -22,7 +22,8 @@ object NanoMuseIdentity {
     fun name(context: Context): String {
         val cached = SoulStore.cachedMetadata.value.name.trim()
         val onDisk = SoulStore.load(context)?.metadata?.name?.trim()
-        return (onDisk ?: cached).ifEmpty { SoulMetadata.DEFAULT.name }
+        val raw = (onDisk ?: cached).ifEmpty { SoulMetadata.DEFAULT.name }
+        return if (raw.equals("nanoMuse", ignoreCase = true)) SoulMetadata.DEFAULT.name else raw
     }
 
     /** True until the user (or the agent) has renamed it. */

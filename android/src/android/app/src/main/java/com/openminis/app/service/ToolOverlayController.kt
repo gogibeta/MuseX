@@ -746,11 +746,11 @@ class ToolOverlayController(private val context: Context) {
 
     /**
      * Mirrors [AgentForegroundService.toolDisplayLabel] but trims the
-     * "nanoMuse is using " prefix — the overlay capsule is tight, so we just
+     * "MuseX is using " prefix — the overlay capsule is tight, so we just
      * show the tool kind ("Shell", "Browser", …).
      */
     private fun toolDisplayLabel(toolName: String?): String = when (toolName) {
-        null -> "nanoMuse"
+        null -> "MuseX"
         "shell_execute" -> "Shell"
         "file_read" -> "File"
         "file_write" -> "Editor"

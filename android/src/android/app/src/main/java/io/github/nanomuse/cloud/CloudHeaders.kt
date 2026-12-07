@@ -7,7 +7,7 @@ import io.github.nanomuse.hub.Hub
 import okhttp3.Response
 
 /**
- * The two headers a chat request to nanoMuse Cloud carries for the account's record (relay
+ * The two headers a chat request to MuseX carries for the account's record (relay
  * 0.29, docs/cloud.md): which device the turn came from and which conversation it belongs to.
  * Plain ids, never a key or a name.
  *
@@ -21,8 +21,8 @@ import okhttp3.Response
  * NanoMuseCloudHeaders.swift.
  */
 object CloudHeaders {
-    const val DEVICE = "X-NanoMuse-Device"
-    const val CONVERSATION = "X-NanoMuse-Conversation"
+    const val DEVICE = "X-MuseX-Device"
+    const val CONVERSATION = "X-MuseX-Conversation"
 
     /** The headers for a provider row: the device for the Cloud's instance, nothing for any other. */
     fun forInstance(context: Context?, instance: ProviderInstance): Map<String, String> {

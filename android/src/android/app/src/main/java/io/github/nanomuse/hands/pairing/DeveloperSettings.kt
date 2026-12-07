@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Copyright 2026 wangzan101 (Mika). Adapted for nanoMuse background screen wireless setup.
+// Copyright 2026 wangzan101 (Mika). Adapted for MuseX background screen wireless setup.
 package io.github.nanomuse.hands.pairing
 
 import android.content.ActivityNotFoundException

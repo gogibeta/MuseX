@@ -278,7 +278,7 @@ private fun WelcomePage(onSignIn: () -> Unit, onOwnKey: () -> Unit) {
 }
 
 /**
- * Right after the sign-in: which model answers. The account's own (nanoMuse Cloud, already
+ * Right after the sign-in: which model answers. The account's own (MuseX, already
  * set up as a provider by the sign-in) or a key of one's own — the second door leads to
  * OpenMinis' provider screen; the Cloud provider stays either way.
  */

@@ -7,7 +7,7 @@ package com.openminis.app.sandbox.offload
  *   --flag               boolean flag (returned by [hasFlag])
  *   --key value          value read by [get]
  *   --key=value          value read by [get]
- *   --key repeated       every value, in order, read by [getAll] (nanoMuse)
+ *   --key repeated       every value, in order, read by [getAll] (MuseX)
  *   positional args      [positional]
  *
  * Short flags (`-h`) are matched literally by [hasFlag].

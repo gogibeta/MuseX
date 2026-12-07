@@ -30,7 +30,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * nanoMuse Cloud: the "start now" path. An e-mail address, a code, and the
+ * MuseX: the "start now" path. An e-mail address, a code, and the
  * app has a provider with a starter allowance — no key of one's own needed. The server is the
  * relay in `cloud/` of the repository; anyone can run one, and "Use a different server" on the
  * sign-in screen points the phone at it ([RelayAddress]).
@@ -47,7 +47,7 @@ import org.json.JSONObject
  */
 object NanoMuseCloud {
     const val DEFAULT_BASE = ""
-    const val LABEL = "nanoMuse Cloud"
+    const val LABEL = "MuseX"
 
     private const val PREFS = "nanomuse"
     private const val KEY_BASE = "cloud.base"
@@ -119,7 +119,7 @@ object NanoMuseCloud {
     private const val MODELS_FRESH_MS = 60 * 60 * 1000L
 
     /** Where the privacy policy is when the relay did not name one. */
-    const val PRIVACY_URL = "https://github.com/gogibeta/nanoMuse"
+    const val PRIVACY_URL = "https://github.com/gogibeta/MuseX"
 
     /**
      * A refusal of the relay's: its stable [code], its own sentence, the HTTP [status]; relay
@@ -274,7 +274,7 @@ object NanoMuseCloud {
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     /**
-     * The relay this phone talks to: nanoMuse Cloud, or the one the person named on the
+     * The relay this phone talks to: MuseX, or the one the person named on the
      * sign-in screen ("Use a different server" — people who run their own, 0.1.38). Kept
      * across launches; the hub, the console links and the media models all read it from here.
      */
@@ -300,10 +300,10 @@ object NanoMuseCloud {
     fun isSignedIn(context: Context): Boolean = false
 
     /**
-     * Whether nanoMuse Cloud is one of the model sources: signed in and the Cloud provider
+     * Whether MuseX is one of the model sources: signed in and the Cloud provider
      * instance switched on (upstream's `isEnabled`, the switch Settings › Models shows as *Use
-     * nanoMuse Cloud models*). Off, no automatic choice and no side call (title, memory,
-     * pictures, clips) goes through the relay; only the explicit *Use nanoMuse Cloud this time*
+     * MuseX models*). Off, no automatic choice and no side call (title, memory,
+     * pictures, clips) goes through the relay; only the explicit *Use MuseX this time*
      * button does ([io.github.nanomuse.chat.CloudRetry]). The sign-in itself is untouched:
      * sync, the hub and the account page keep working.
      */
@@ -336,6 +336,7 @@ object NanoMuseCloud {
 
     /** The account key this phone signed in with — the hub authenticates with it too. */
     fun apiKey(context: Context): String? = null
+    }
 
     /**
      * The invite bonus as the relay states it, for the lines that mention it ("+¥5 for each
@@ -468,7 +469,7 @@ object NanoMuseCloud {
     fun hasBlob(context: Context, sha256: String): Boolean {
         val key = apiKey(context) ?: throw CloudException("bad_key", "Not signed in")
         val req = Request.Builder().url(baseUrl(context) + "/v1/blobs/$sha256").head()
-            .header("Authorization", "Bearer $key").header("User-Agent", "nanoMuse-Android/${BuildConfig.VERSION_NAME}").build()
+            .header("Authorization", "Bearer $key").header("User-Agent", "MuseX-Android/${BuildConfig.VERSION_NAME}").build()
         val r = try { http.newCall(req).execute() } catch (e: IOException) { throw CloudException("unreachable", e.message ?: "unreachable") }
         r.use { if (it.code == 404) return false; if (it.isSuccessful) return true; read(it) }
         return false
@@ -479,7 +480,7 @@ object NanoMuseCloud {
         val key = apiKey(context) ?: throw CloudException("bad_key", "Not signed in")
         val req = Request.Builder().url(baseUrl(context) + "/v1/blobs/$sha256")
             .put(data.toRequestBody(mime.toMediaType()))
-            .header("Authorization", "Bearer $key").header("User-Agent", "nanoMuse-Android/${BuildConfig.VERSION_NAME}").build()
+            .header("Authorization", "Bearer $key").header("User-Agent", "MuseX-Android/${BuildConfig.VERSION_NAME}").build()
         val r = try { http.newCall(req).execute() } catch (e: IOException) { throw CloudException("unreachable", e.message ?: "unreachable") }
         return read(r)
     }
@@ -488,7 +489,7 @@ object NanoMuseCloud {
     fun getBlob(context: Context, sha256: String): Pair<String, ByteArray>? {
         val key = apiKey(context) ?: throw CloudException("bad_key", "Not signed in")
         val req = Request.Builder().url(baseUrl(context) + "/v1/blobs/$sha256").get()
-            .header("Authorization", "Bearer $key").header("User-Agent", "nanoMuse-Android/${BuildConfig.VERSION_NAME}").build()
+            .header("Authorization", "Bearer $key").header("User-Agent", "MuseX-Android/${BuildConfig.VERSION_NAME}").build()
         val r = try { http.newCall(req).execute() } catch (e: IOException) { throw CloudException("unreachable", e.message ?: "unreachable") }
         r.use {
             if (it.code == 404) return null
@@ -903,7 +904,7 @@ object NanoMuseCloud {
         if (chatEntry != null) {
             // Ours already, with the recommended model or with the person's own choice
             // (a member who swapped the recommended model for another must not get a
-            // second "nanoMuse Cloud" group with the old one back on signing in again).
+            // second "MuseX" group with the old one back on signing in again).
             val already = config.modelGroups.any { chatEntry.id in it.memberEntryIds || (it.name == LABEL && it.memberEntryIds.isNotEmpty()) }
             if (!already) {
                 // A group of ours left empty by an earlier sign-out is reused rather
@@ -1247,7 +1248,7 @@ object NanoMuseCloud {
     private fun request(context: Context, method: String, path: String, body: JSONObject?, token: String?): Request {
         val builder = Request.Builder().url(baseUrl(context) + path)
         if (token != null) builder.header("Authorization", "Bearer $token")
-        builder.header("User-Agent", "nanoMuse-Android/${BuildConfig.VERSION_NAME}")
+        builder.header("User-Agent", "MuseX-Android/${BuildConfig.VERSION_NAME}")
         when (method) {
             "GET" -> builder.get()
             else -> builder.method(method, (body?.toString() ?: "{}").toRequestBody(json))

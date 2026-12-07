@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Adapted from Mika (Copyright 2026 wangzan101) for nanoMuse background screen wireless setup.
+// Adapted from Mika (Copyright 2026 wangzan101) for MuseX background screen wireless setup.
 package io.github.nanomuse.ui.hands
 
 import android.Manifest

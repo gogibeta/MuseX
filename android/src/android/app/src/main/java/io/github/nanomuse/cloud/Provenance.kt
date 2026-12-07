@@ -15,7 +15,7 @@ import kotlin.coroutines.coroutineContext
  * Where a model call sits, said to the relay (relay 0.31, docs/cloud.md "Provenance"): who
  * started the turn (`person`, `schedule`, `feed`, `goal`, `hub`), the turn's number in the
  * conversation, the call's number within the turn, and for a screen task the trajectory's id
- * and the step. A Cloud request carries them as headers next to `X-NanoMuse-Conversation`
+ * and the step. A Cloud request carries them as headers next to `X-MuseX-Conversation`
  * ([CloudHeaders]); a turn run on a key of the person's own carries the same as fields of the
  * record it is sent up in ([OwnTurns]). Codes and numbers, never a word of the conversation.
  *
@@ -34,12 +34,12 @@ import kotlin.coroutines.coroutineContext
 object Provenance {
     const val PLATFORM = "android"
 
-    const val H_RUN = "X-NanoMuse-Run"
-    const val H_TURN = "X-NanoMuse-Turn"
-    const val H_STEP = "X-NanoMuse-Step"
-    const val H_TRAJECTORY = "X-NanoMuse-Trajectory"
-    const val H_TRAJECTORY_STEP = "X-NanoMuse-Trajectory-Step"
-    const val H_PLATFORM = "X-NanoMuse-Platform"
+    const val H_RUN = "X-MuseX-Run"
+    const val H_TURN = "X-MuseX-Turn"
+    const val H_STEP = "X-MuseX-Step"
+    const val H_TRAJECTORY = "X-MuseX-Trajectory"
+    const val H_TRAJECTORY_STEP = "X-MuseX-Trajectory-Step"
+    const val H_PLATFORM = "X-MuseX-Platform"
 
     /** The relay names the turn it kept in this response header; events about the turn carry the same id. */
     const val RESPONSE_HEADER = "x-nanomuse-request"

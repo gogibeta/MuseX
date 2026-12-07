@@ -197,7 +197,7 @@ object ImageGen {
      * The image model: the one chosen (Settings → Models, or → Image & video models); with
      * nothing chosen, in the Models page's order (0.1.41, [io.github.nanomuse.models.SlotOrder]):
      * the chat provider's own image model when the chat provider is the person's own and
-     * draws, else nanoMuse Cloud's when its menu actually has one, else the first own provider
+     * draws, else MuseX's when its menu actually has one, else the first own provider
      * that draws.
      * [automatic] leaves the choice aside and answers what that order gives now (the picker's
      * *Automatic* row says so).
