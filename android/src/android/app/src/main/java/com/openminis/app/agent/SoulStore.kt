@@ -75,7 +75,7 @@ data class SoulMetadata(
         const val DISPLAY_EMOJI = "🐾"
 
         val DEFAULT = SoulMetadata(
-            name = "nanoMuse",
+            name = "MuseX",
             // Default emoji is intentionally empty — UI uses the fixed
             // [displayEmoji] sparkle and [SoulMDParser.serialize] no longer
             // writes the `emoji:` line. The field is kept on the struct only
@@ -144,7 +144,8 @@ object SoulMDParser {
                 else -> Unit
             }
         }
-        return SoulFile(SoulMetadata(name, emoji, icon, style, lang), body)
+        val finalName = if (name.equals("nanoMuse", ignoreCase = true)) SoulMetadata.DEFAULT.name else name
+        return SoulFile(SoulMetadata(finalName, emoji, icon, style, lang), body)
     }
 
     /**
@@ -318,7 +319,7 @@ object SoulStore {
      * `SoulStore.defaultContent` byte-for-byte (74c0daf).
      */
     val DEFAULT_CONTENT: String = """---
-name: "nanoMuse"
+name: "MuseX"
 style: ""
 lang: "auto"
 ---
@@ -484,7 +485,7 @@ object SystemPromptBuilder {
         val file = SoulStore.load(context)
         val name = (file?.metadata?.name ?: SoulMetadata.DEFAULT.name)
             .trim()
-            .ifEmpty { "nanoMuse" }
+            .ifEmpty { "MuseX" }
 
         val style = (file?.metadata?.style ?: "").trim()
 

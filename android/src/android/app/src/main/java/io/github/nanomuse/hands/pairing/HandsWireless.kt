@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Adapted from Mika (Copyright 2026 wangzan101) for nanoMuse local wireless pairing.
+// Adapted from Mika (Copyright 2026 wangzan101) for MuseX local wireless pairing.
 package io.github.nanomuse.hands.pairing
 
 import android.annotation.SuppressLint

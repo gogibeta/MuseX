@@ -100,7 +100,7 @@ object Hands {
             if (backgroundScreen && !backgroundAndroidOk) add("background screen requires Android 14 or newer")
             else if (!androidOk) add("Android 11 or newer is required")
             if (!serviceOn) add("the accessibility service is off")
-            if (!overlayOk) add("nanoMuse may not draw over other apps")
+            if (!overlayOk) add("MuseX may not draw over other apps")
             if (model == null) add("no model that can see pictures is configured")
             if (backgroundScreen && !secondaryDisplays) add("this device does not support activities on secondary displays")
             if (backgroundScreen && !backgroundBridgeReady) add("authorize the background screen connection in Screen Operation settings")
@@ -168,7 +168,7 @@ object Hands {
      * the one chosen in Settings → Models (or → Hands); the chat provider's own model for the
      * screen (the catalogue's `defaults.hands`, else its first model that sees) when the chat
      * provider is the person's own and sees — the relay never jumps ahead of a provider the
-     * person chose; nanoMuse Cloud's model for the screen (what the relay recommends
+     * person chose; MuseX's model for the screen (what the relay recommends
      * `for: gui`), when signed in; the own-key default (`qwen3.8-27b`
      * on 百炼, `qwen/qwen3.8-27b` on OpenRouter); then, for a set-up with none of those, the
      * chat model the person last picked when it sees, the first sighted member of the default
@@ -281,7 +281,7 @@ object Hands {
         val on = enabled(context)
         val r = readiness(context)
         return buildString {
-            append("## Apps without an API — the ladder (nanoMuse)\n")
+            append("## Apps without an API — the ladder (MuseX)\n")
             append("Most everyday apps here (12306, 微信, 支付宝, 美团, 淘宝, 京东…) have no API. Climb in this order and say which rung you are on before you start: ")
             append("(1) a skill, a CLI or an MCP server; (2) the page fetched with the user's login or `browser_use`; (3) the phone's own screen, last. ")
             append("A task is rarely all screen: find the number with a command, the button with the screen, and ask before it is pressed.\n")

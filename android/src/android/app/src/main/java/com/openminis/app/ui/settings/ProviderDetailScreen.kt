@@ -758,7 +758,7 @@ fun ProviderDetailScreen(
 
         // nanoMuse: the Cloud instance is the account itself (io.github.nanomuse.cloud.NanoMuseCloud);
         // deleting it here signed the phone out. It is switched off above instead, and signed out
-        // under Settings › nanoMuse Cloud.
+        // under Settings › MuseX.
         if (io.github.nanomuse.cloud.NanoMuseCloud.instance(exportContext)?.id == instanceId) {
             Text(
                 text = stringResource(R.string.nm_cloud_provider_no_delete),

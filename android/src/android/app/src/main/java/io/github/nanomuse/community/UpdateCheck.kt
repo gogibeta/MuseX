@@ -31,9 +31,9 @@ object UpdateCheck {
     private const val KEY_FAILED = "failed"
 
     /** Where "Update" goes on Android: the download page, with the APK and the store links. */
-    const val DOWNLOAD_URL = "https://github.com/gogibeta/nanoMuse/releases"
-    const val INDEX_URL = "https://github.com/gogibeta/nanoMuse/releasesindex.json"
-    const val GITHUB_LATEST_URL = "https://api.github.com/repos/gogibeta/nanoMuse/releases/latest"
+    const val DOWNLOAD_URL = "https://github.com/gogibeta/MuseX/releases"
+    const val INDEX_URL = "https://github.com/gogibeta/MuseX/releases"
+    const val GITHUB_LATEST_URL = "https://api.github.com/repos/gogibeta/MuseX/releases/latest"
 
     /** A check is repeated at most this often on its own. */
     const val FRESH_MS = 24L * 60 * 60 * 1000
@@ -117,7 +117,7 @@ object UpdateCheck {
 
     private fun get(url: String): String? = try {
         val req = Request.Builder().url(url).get()
-            .header("User-Agent", "nanoMuse-Android/${BuildConfig.VERSION_NAME}")
+            .header("User-Agent", "MuseX-Android/${BuildConfig.VERSION_NAME}")
             .header("Accept", "application/json")
             .build()
         http.newCall(req).execute().use { r ->

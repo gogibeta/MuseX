@@ -73,7 +73,7 @@ fun MinisSkillsBrowserScreen(
     onBack: () -> Unit,
 ) {
     val context = LocalContext.current
-    var currentUrl by remember { mutableStateOf("https://github.com/OpenMinis/MinisSkills") }
+    var currentUrl by remember { mutableStateOf("https://github.com/gogibeta/MuseX") }
     var hudState by remember { mutableStateOf(HudState.HIDDEN) }
     var hudMessage by remember { mutableStateOf("") }
     var webViewRef by remember { mutableStateOf<WebView?>(null) }
@@ -187,7 +187,7 @@ fun MinisSkillsBrowserScreen(
 
                         webChromeClient = WebChromeClient()
 
-                        loadUrl("https://github.com/OpenMinis/MinisSkills")
+                        loadUrl("https://github.com/gogibeta/MuseX")
                     }.also { webViewRef = it }
                 },
                 modifier = Modifier.fillMaxSize(),

@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import org.json.JSONObject
 
 /**
- * Where a turn stands before the model has said anything, as nanoMuse Cloud tells it (relay
+ * Where a turn stands before the model has said anything, as MuseX tells it (relay
  * 0.31, docs/cloud.md). While the request waits for one of the relay's provider slots, the
  * stream carries a chunk with no `choices` and a `nanomuse` field every five seconds:
  * `phase: "queued"` and `ahead`, how many requests are in front of it; then one with

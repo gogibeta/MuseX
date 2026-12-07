@@ -14,7 +14,7 @@ import java.util.concurrent.TimeUnit
 
 /**
  * Direct InstaBox (https://instabox.sh) Cloud Sandbox integration.
- * Replaces nanoMuse Cloud Hub: user pastes their InstaBox API key (`ibk_...`)
+ * Replaces MuseX Hub: user pastes their InstaBox API key (`ibk_...`)
  * and every computer/sandbox command automatically wakes or auto-provisions
  * a full Linux sandbox (`agent-browser` template) on demand.
  */

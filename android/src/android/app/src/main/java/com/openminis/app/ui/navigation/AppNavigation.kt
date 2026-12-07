@@ -688,7 +688,7 @@ fun AppNavigation(
                 onOpenProviders = { navController.safeNavigate(Routes.PROVIDER_LIST) },
             )
         }
-        // nanoMuse: nanoMuse Cloud — sign in with a phone/e-mail code for a starter allowance,
+        // nanoMuse: MuseX — sign in with a phone/e-mail code for a starter allowance,
         // and the account page (balance, sign out) behind Settings.
         composable(io.github.nanomuse.ui.cloud.ROUTE_CLOUD_SIGN_IN) {
             io.github.nanomuse.ui.cloud.CloudSignInScreen(
@@ -707,7 +707,7 @@ fun AppNavigation(
                 onAskDevice = { name -> io.github.nanomuse.ui.home.HomeShell.prefill(navController, "@$name ") },
             )
         }
-        // nanoMuse: Settings → Data controls — the switch over what nanoMuse Cloud keeps of the chats.
+        // nanoMuse: Settings → Data controls — the switch over what MuseX keeps of the chats.
         composable(io.github.nanomuse.ui.cloud.ROUTE_DATA_CONTROLS) {
             io.github.nanomuse.ui.cloud.DataControlsScreen(
                 onBack = { navController.safePopBackStack() },

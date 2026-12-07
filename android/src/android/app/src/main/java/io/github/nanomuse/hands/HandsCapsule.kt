@@ -165,7 +165,7 @@ class HandsCapsule(private val context: Context, showStage: Boolean = true) {
 
     /**
      * A tap waits for approval. [decidable]: Allow once / Deny right here on the capsule — the
-     * person is in the operated app, not in nanoMuse. Money is confirmed with the screen lock,
+     * person is in the operated app, not in MuseX. Money is confirmed with the screen lock,
      * which only the card in the chat can do: then the capsule offers Open instead.
      */
     fun approval(what: String, decidable: Boolean = false) = onMain {

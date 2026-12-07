@@ -15,14 +15,14 @@ import java.util.concurrent.TimeUnit
  * The MCP authorization flow's first half, as the desktop host does it (`connectors.ts`): ask
  * the server what it wants with a bare `initialize`; on a 401, follow `WWW-Authenticate` to the
  * protected-resource metadata, from there to the authorization server's metadata (RFC 8414 /
- * OpenID), and register nanoMuse as a client there (RFC 7591) — so a person connects without
+ * OpenID), and register MuseX as a client there (RFC 7591) — so a person connects without
  * ever seeing a client id. The result is the same static [MCPOAuthConfig] the upstream PKCE
  * flow ([com.openminis.app.mcp.oauth.MCPOAuthController]) runs with.
  */
 object McpAuthDiscovery {
     private const val TAG = "McpAuthDiscovery"
-    private const val CLIENT_NAME = "nanoMuse"
-    private const val CLIENT_URI = "https://nanomuse.cn"
+    private const val CLIENT_NAME = "MuseX"
+    private const val CLIENT_URI = "https://github.com/gogibeta/MuseX"
     private const val PROTOCOL = "2025-06-18"
     private const val TIMEOUT_S = 15L
 
@@ -149,7 +149,7 @@ object McpAuthDiscovery {
             code = again.first
             text = again.second
         }
-        if (code !in 200..299) throw IllegalStateException("The authorization server refused to register nanoMuse ($code): ${text.take(200)}")
+        if (code !in 200..299) throw IllegalStateException("The authorization server refused to register MuseX ($code): ${text.take(200)}")
         val reg = JSONObject(text)
         val clientId = reg.optString("client_id", "").ifBlank { throw IllegalStateException("The authorization server returned no client id") }
         AppLogger.info(TAG, "registered at $endpoint (secret=${reg.has("client_secret")})")
